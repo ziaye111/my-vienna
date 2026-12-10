@@ -1,0 +1,32 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Workstation data, credentials and database backups
+.env
+.env.*
+!.env.example
+*.log
+*.dump
+*.backup
+*.pem
+*.key
+*.dpapi
+app-db.json
+operator-password.json
+operator-test-*.json
+MyViennaPg18/
+pgdata/
+.github/modernize/
+.vscode/
+.DS_Store
+Thumbs.db
+
+bootstrap-password.txt
+init-password.txt

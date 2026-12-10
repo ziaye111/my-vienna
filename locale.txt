@@ -1,0 +1,140 @@
+Discover venues|Orte entdecken|Scopri i luoghi|Découvrir les lieux|Descubre lugares
+For you|Für dich|Per te|Pour vous|Para ti
+Shortlist|Merkliste|Preferiti|Favoris|Favoritos
+My shortlist|Meine Merkliste|I miei preferiti|Mes favoris|Mis favoritos
+Sign in|Anmelden|Accedi|Se connecter|Iniciar sesión
+Sign out|Abmelden|Esci|Se déconnecter|Cerrar sesión
+Staff|Team|Staff|Équipe|Equipo
+Owner console|Inhaberbereich|Area proprietario|Espace propriétaire|Área del propietario
+Language|Sprache|Lingua|Langue|Idioma
+Apply|Übernehmen|Applica|Appliquer|Aplicar
+Vienna, your way.|Wien auf deine Art.|Vienna a modo tuo.|Vienne à votre façon.|Viena a tu manera.
+A LOCAL GUIDE TO VIENNA|DEIN WIEN-GUIDE|GUIDA LOCALE DI VIENNA|GUIDE LOCAL DE VIENNE|GUÍA LOCAL DE VIENA
+Explore places|Orte erkunden|Esplora i luoghi|Explorer les lieux|Explora los lugares
+Find a classic café, a night of jazz or a view worth the walk. Save the places you'd like to visit.|Entdecke ein klassisches Kaffeehaus, einen Jazzabend oder einen lohnenden Aussichtspunkt. Merke dir deine Lieblingsorte.|Scopri un caffè storico, una serata jazz o un panorama che vale la passeggiata. Salva i luoghi da visitare.|Découvrez un café historique, une soirée jazz ou un beau point de vue. Enregistrez les lieux qui vous tentent.|Descubre un café clásico, una noche de jazz o un mirador que merece la caminata. Guarda los lugares que quieras visitar.
+What are you in the mood for?|Worauf hast du Lust?|Che cosa ti va?|De quoi avez-vous envie ?|¿Qué te apetece?
+PICK A MOOD|WÄHLE EINE STIMMUNG|SCEGLI L’ATMOSFERA|CHOISISSEZ UNE AMBIANCE|ELIGE EL AMBIENTE
+Featured places|Ausgewählte Orte|Luoghi in evidenza|Lieux à découvrir|Lugares destacados
+START HERE|HIER STARTEN|INIZIA QUI|COMMENCEZ ICI|EMPIEZA AQUÍ
+Classic Vienna|Klassisches Wien|Vienna classica|Vienne classique|Viena clásica
+Live Music|Livemusik|Musica dal vivo|Musique live|Música en directo
+Scenic Views|Aussichtspunkte|Punti panoramici|Points de vue|Miradores
+Outdoor Dining|Essen im Freien|Mangiare all’aperto|Repas en terrasse|Comer al aire libre
+Group Dining|Essen in der Gruppe|Cene di gruppo|Repas de groupe|Cenas en grupo
+Group dining|Essen in der Gruppe|Cene di gruppo|Repas de groupe|Cenas en grupo
+Private event venues|Orte für private Feiern|Spazi per eventi privati|Lieux pour événements privés|Espacios para eventos privados
+Photographers|Fotografen|Fotografi|Photographes|Fotógrafos
+Photography|Fotografie|Fotografia|Photographie|Fotografía
+Private Events|Private Feiern|Eventi privati|Événements privés|Eventos privados
+All places|Alle Orte|Tutti i luoghi|Tous les lieux|Todos los lugares
+Coffeehouses and familiar favourites|Kaffeehäuser und Wiener Klassiker|Caffè storici e classici viennesi|Cafés historiques et classiques viennois|Cafés históricos y clásicos vieneses
+Jazz clubs and coffeehouse music|Jazzclubs und Kaffeehausmusik|Jazz club e musica nei caffè|Clubs de jazz et musique dans les cafés|Clubes de jazz y música en cafés
+Look out over Vienna|Blicke über Wien|Vista su Vienna|Vues sur Vienne|Vistas de Viena
+Places to start planning dinner|Orte für dein nächstes Abendessen|Dove organizzare una cena|Où organiser un dîner|Dónde organizar una cena
+Find a real venue.|Finde einen echten Ort.|Trova il posto giusto.|Trouvez un lieu bien réel.|Encuentra un lugar real.
+Search places|Orte suchen|Cerca luoghi|Rechercher des lieux|Buscar lugares
+Search venues|Orte suchen|Cerca luoghi|Rechercher des lieux|Buscar lugares
+City|Stadt|Città|Ville|Ciudad
+Category|Kategorie|Categoria|Catégorie|Categoría
+Source|Quelle|Fonte|Source|Fuente
+Verified venue directory|Geprüftes Ortsverzeichnis|Elenco di luoghi verificati|Répertoire de lieux vérifiés|Directorio de lugares verificados
+Live Google Places|Google Places live|Google Places in tempo reale|Google Places en direct|Google Places en directo
+Find your kind of place|Finde Orte nach deinem Geschmack|Trova i posti che fanno per te|Trouvez des lieux à votre goût|Encuentra lugares a tu gusto
+Places to start with|Orte zum Einstieg|Luoghi da cui iniziare|Lieux pour commencer|Lugares por donde empezar
+Real places|Reale Orte|Luoghi reali|Lieux réels|Lugares reales
+Official website|Offizielle Website|Sito ufficiale|Site officiel|Sitio oficial
+Venue website|Website des Orts|Sito del luogo|Site du lieu|Web del lugar
+See on Google Maps|Auf Google Maps ansehen|Vedi su Google Maps|Voir sur Google Maps|Ver en Google Maps
+Read reviews on Google Maps|Rezensionen auf Google Maps lesen|Leggi le recensioni su Google Maps|Lire les avis sur Google Maps|Leer reseñas en Google Maps
+Back to Discover|Zurück zu Entdecken|Torna a Esplora|Retour à Découvrir|Volver a Explorar
+Check venue website live|Website live prüfen|Verifica il sito ora|Vérifier le site en direct|Comprobar el sitio ahora
+Save place|Ort merken|Salva luogo|Enregistrer le lieu|Guardar lugar
+Remove from shortlist|Von der Merkliste entfernen|Rimuovi dai preferiti|Retirer des favoris|Quitar de favoritos
+Similar places|Ähnliche Orte|Luoghi simili|Lieux similaires|Lugares similares
+More to explore|Mehr entdecken|Scopri di più|À découvrir aussi|Más por descubrir
+MORE TO EXPLORE|MEHR ENTDECKEN|SCOPRI DI PIÙ|À DÉCOUVRIR AUSSI|MÁS POR DESCUBRIR
+Make Vienna yours|Entdecke dein Wien|Scopri la tua Vienna|Découvrez votre Vienne|Descubre tu Viena
+FOR YOU|FÜR DICH|PER TE|POUR VOUS|PARA TI
+Turn on personalization|Personalisierung einschalten|Attiva la personalizzazione|Activer la personnalisation|Activar personalización
+Clear recommendation history|Empfehlungsverlauf löschen|Cancella la cronologia dei consigli|Effacer l’historique des suggestions|Borrar el historial de sugerencias
+Turn off and clear|Ausschalten und löschen|Disattiva e cancella|Désactiver et effacer|Desactivar y borrar
+Personalization is off.|Personalisierung ist ausgeschaltet.|La personalizzazione è disattivata.|La personnalisation est désactivée.|La personalización está desactivada.
+Personalization is on.|Personalisierung ist eingeschaltet.|La personalizzazione è attiva.|La personnalisation est activée.|La personalización está activada.
+Explore a category|Kategorie erkunden|Esplora una categoria|Explorer une catégorie|Explora una categoría
+Browse without an account|Ohne Konto stöbern|Esplora senza account|Parcourir sans compte|Explorar sin cuenta
+Official Vienna guide in your language|Offizieller Wien-Guide in deiner Sprache|Guida ufficiale di Vienna nella tua lingua|Guide officiel de Vienne dans votre langue|Guía oficial de Viena en tu idioma
+Create an account|Konto erstellen|Crea un account|Créer un compte|Crear una cuenta
+Register your business|Unternehmen registrieren|Registra la tua attività|Inscrire votre entreprise|Registra tu negocio
+Register a business|Unternehmen registrieren|Registra un’attività|Inscrire une entreprise|Registrar un negocio
+Email|E-Mail|Email|Adresse e-mail|Correo electrónico
+Passphrase|Passphrase|Passphrase|Phrase secrète|Frase de contraseña
+Repeat passphrase|Passphrase wiederholen|Ripeti la passphrase|Répéter la phrase secrète|Repite la frase de contraseña
+Business name|Unternehmensname|Nome dell’attività|Nom de l’entreprise|Nombre del negocio
+Business type|Unternehmenstyp|Tipo di attività|Type d’entreprise|Tipo de negocio
+Your business listings|Deine Unternehmenseinträge|Le schede della tua attività|Vos fiches d’entreprise|Tus fichas de negocio
+About this business|Über dieses Unternehmen|Informazioni sull’attività|À propos de cette entreprise|Sobre este negocio
+Save private draft|Privaten Entwurf speichern|Salva bozza privata|Enregistrer le brouillon privé|Guardar borrador privado
+Private draft|Privater Entwurf|Bozza privata|Brouillon privé|Borrador privado
+Submit for local review|Zur internen Prüfung einreichen|Invia per revisione interna|Envoyer pour examen interne|Enviar para revisión interna
+Live ratings unavailable|Live-Bewertungen nicht verfügbar|Valutazioni live non disponibili|Notes en direct indisponibles|Valoraciones en directo no disponibles
+Live Google ratings need a Places API key. The verified Vienna directory is available now.|Live-Bewertungen von Google brauchen einen Places-API-Schlüssel. Das geprüfte Verzeichnis für Wien ist verfügbar.|Per le valutazioni Google in tempo reale serve una chiave Places API. L’elenco verificato di Vienna è disponibile.|Les notes Google en direct nécessitent une clé Places API. Le répertoire vérifié de Vienne est disponible.|Las valoraciones de Google en directo requieren una clave de Places API. El directorio verificado de Viena está disponible.
+Describe what you want to find|Was möchtest du finden?|Che cosa vuoi trovare?|Que souhaitez-vous trouver ?|¿Qué quieres encontrar?
+Try a phrase|Schreib einen kurzen Satz|Scrivi una breve frase|Saisissez une courte phrase|Escribe una frase corta
+No clear match. Choose a category below.|Keine eindeutige Kategorie. Wähle unten eine aus.|Nessuna corrispondenza chiara. Scegli una categoria qui sotto.|Aucun résultat clair. Choisissez une catégorie ci-dessous.|No hay una coincidencia clara. Elige una categoría abajo.
+Because you searched {}.|Weil du nach „{}“ gesucht hast.|Perché hai cercato «{}».|Parce que vous avez recherché « {} ».|Porque buscaste «{}».
+Also fits {}.|Passt auch zu „{}“.|Adatto anche a «{}».|Correspond aussi à « {} ».|También encaja con «{}».
+Suggestions in {}|Vorschläge in {}|Consigli a {}|Suggestions à {}|Sugerencias en {}
+{} verified places to explore|{} geprüfte Orte zum Entdecken|{} luoghi verificati da esplorare|{} lieux vérifiés à découvrir|{} lugares verificados para descubrir
+Google Maps rating: {}|Google-Maps-Bewertung: {}|Valutazione Google Maps: {}|Note Google Maps : {}|Valoración de Google Maps: {}
+Local prototype · No reservations or payments|Lokaler Prototyp · Keine Buchungen oder Zahlungen|Prototipo locale · Senza prenotazioni o pagamenti|Prototype local · Sans réservation ni paiement|Prototipo local · Sin reservas ni pagos
+FOR GROUPS|FÜR GRUPPEN|PER GRUPPI|POUR LES GROUPES|PARA GRUPOS
+Planning a dinner together?|Plant ihr ein gemeinsames Abendessen?|Organizzate una cena insieme?|Vous organisez un dîner ensemble ?|¿Planeáis una cena juntos?
+Try comparing group quotes|Gruppenangebote vergleichen|Confronta preventivi per gruppi|Comparer des devis de groupe|Compara presupuestos para grupos
+Start in Vienna or choose another city you have set up.|Starte in Wien oder wähle eine andere eingerichtete Stadt.|Inizia da Vienna o scegli un’altra città configurata.|Commencez à Vienne ou choisissez une autre ville configurée.|Empieza en Viena o elige otra ciudad configurada.
+Explore a category|Kategorie erkunden|Esplora una categoria|Explorer une catégorie|Explora una categoría
+DISCOVERY|ENTDECKEN|ESPLORA|DÉCOUVERTE|EXPLORAR
+EXPLORE BY CATEGORY|NACH KATEGORIE ENTDECKEN|ESPLORA PER CATEGORIA|EXPLORER PAR CATÉGORIE|EXPLORA POR CATEGORÍA
+YOUR VIENNA|DEIN WIEN|LA TUA VIENNA|VOTRE VIENNE|TU VIENA
+VERIFIED VENUE PROFILE|GEPRÜFTES ORTSPROFIL|SCHEDA DEL LUOGO VERIFICATO|FICHE DU LIEU VÉRIFIÉ|FICHA DEL LUGAR VERIFICADO
+PLAN YOUR VISIT|PLANE DEINEN BESUCH|PIANIFICA LA VISITA|PRÉPAREZ VOTRE VISITE|PLANIFICA TU VISITA
+JOIN THE DIRECTORY|IM VERZEICHNIS EINTRAGEN|ENTRA NELL’ELENCO|REJOINDRE LE RÉPERTOIRE|ÚNETE AL DIRECTORIO
+Search history|Suchverlauf|Cronologia delle ricerche|Historique de recherche|Historial de búsqueda
+No results for this configuration.|Keine Ergebnisse für diese Auswahl.|Nessun risultato per questa selezione.|Aucun résultat pour cette sélection.|No hay resultados para esta selección.
+Vienna seen from Kahlenberg|Blick vom Kahlenberg auf Wien|Vienna vista dal Kahlenberg|Vienne vue du Kahlenberg|Viena vista desde Kahlenberg
+Group reservations in the Augarten.|Reservierungen für Gruppen im Augarten.|Prenotazioni per gruppi nell’Augarten.|Réservations de groupe dans l’Augarten.|Reservas de grupo en el Augarten.
+Group menus and reservation conditions.|Gruppenmenüs und Reservierungsbedingungen.|Menù per gruppi e condizioni di prenotazione.|Menus de groupe et conditions de réservation.|Menús de grupo y condiciones de reserva.
+Group dining menu in Neubau.|Menü für Gruppen in Neubau.|Menù per gruppi a Neubau.|Menu pour groupes à Neubau.|Menú de grupo en Neubau.
+A hilltop terrace with views across Vienna, the Danube and nearby vineyards.|Eine Aussichtsterrasse mit Blick auf Wien, die Donau und die Weinberge.|Una terrazza panoramica con vista su Vienna, il Danubio e i vigneti.|Une terrasse panoramique sur Vienne, le Danube et les vignobles.|Una terraza panorámica con vistas a Viena, al Danubio y a los viñedos.
+Historic coffeehouse in Palais Ferstel with Viennese dishes and pastries.|Historisches Kaffeehaus im Palais Ferstel mit Wiener Gerichten und Mehlspeisen.|Caffè storico nel Palais Ferstel con piatti e dolci viennesi.|Café historique du Palais Ferstel, avec plats et pâtisseries viennoises.|Café histórico del Palais Ferstel con platos y dulces vieneses.
+A traditional Ringstraße coffeehouse that also hosts live music.|Ein traditionelles Kaffeehaus an der Ringstraße mit Livemusik.|Un caffè tradizionale sulla Ringstraße con musica dal vivo.|Un café traditionnel du Ring qui accueille aussi de la musique live.|Un café tradicional de la Ringstraße con música en directo.
+Use a test email and a unique passphrase for this local preview.|Nutze für diese lokale Vorschau eine Test-E-Mail und eine eigene Passphrase.|Usa un’email di prova e una passphrase unica per questa anteprima locale.|Utilisez une adresse de test et une phrase secrète unique pour cet aperçu local.|Usa un correo de prueba y una frase de contraseña única para esta vista local.
+No business drafts yet.|Noch keine Unternehmensentwürfe.|Nessuna bozza di attività.|Aucun brouillon d’entreprise.|Aún no hay borradores de negocio.
+Awaiting local review|Wartet auf interne Prüfung|In attesa di revisione interna|En attente d’examen interne|Pendiente de revisión interna
+Categories (choose at least one)|Kategorien (mindestens eine auswählen)|Categorie (scegline almeno una)|Catégories (au moins une)|Categorías (elige al menos una)
+Restaurant or café|Restaurant oder Café|Ristorante o caffè|Restaurant ou café|Restaurante o café
+Event venue|Veranstaltungsort|Spazio per eventi|Lieu événementiel|Espacio para eventos
+Photographer|Fotograf|Fotografo|Photographe|Fotógrafo
+Music or entertainment|Musik oder Unterhaltung|Musica o intrattenimento|Musique ou divertissement|Música o entretenimiento
+Attraction or activity|Sehenswürdigkeit oder Aktivität|Attrazione o attività|Attraction ou activité|Atracción o actividad
+Places from Vienna’s verified directory|Orte aus dem geprüften Wiener Verzeichnis|Luoghi dall’elenco verificato di Vienna|Lieux du répertoire vérifié de Vienne|Lugares del directorio verificado de Viena
+Your recommendations use up to 30 days of categories you searched while signed in.|Die Empfehlungen nutzen deine gesuchten Kategorien aus bis zu 30 Tagen, während du angemeldet warst.|I consigli usano le categorie cercate con il tuo account negli ultimi 30 giorni.|Les suggestions utilisent les catégories recherchées en étant connecté, sur 30 jours maximum.|Las sugerencias usan hasta 30 días de categorías que buscaste con tu sesión iniciada.
+They do not use Google ratings, precise location, or other people’s activity.|Google-Bewertungen, genauer Standort und Aktivitäten anderer Personen werden nicht genutzt.|Non usano valutazioni Google, la posizione precisa o le attività di altre persone.|Elles n’utilisent ni les notes Google, ni la position précise, ni l’activité d’autres personnes.|No usan valoraciones de Google, ubicación precisa ni actividad de otras personas.
+Collections|Sammlungen|Raccolte|Collections|Colecciones
+Explore collections|Sammlungen entdecken|Esplora le raccolte|Explorer les collections|Explora las colecciones
+Browse the directory|Verzeichnis ansehen|Sfoglia l'elenco|Consulter le répertoire|Explora el directorio
+Classic coffeehouses|Klassische Kaffeehäuser|Caffè storici|Cafés historiques|Cafés históricos
+Vienna after dark|Wien bei Nacht|Vienna di notte|Vienne la nuit|Viena de noche
+Vienna from above|Wien von oben|Vienna dall’alto|Vienne d’en haut|Viena desde arriba
+Dinner with a group|Abendessen in der Gruppe|Cena di gruppo|Dîner en groupe|Cena en grupo
+Open collection|Sammlung öffnen|Apri raccolta|Ouvrir la collection|Abre la colección
+All collections|Alle Sammlungen|Tutte le raccolte|Toutes les collections|Todas las colecciones
+Make a day of it.|Mach einen Tag daraus.|Organizza la tua giornata.|Organisez votre journée.|Organiza tu día.
+Compare these places|Diese Orte vergleichen|Confronta questi luoghi|Comparer ces lieux|Compara estos lugares
+Compare places|Orte vergleichen|Confronta i luoghi|Comparer les lieux|Compara lugares
+Choose two or three places|Wähle zwei oder drei Orte|Scegli due o tre luoghi|Choisissez deux ou trois lieux|Elige dos o tres lugares
+Choose a place|Wähle einen Ort|Scegli un luogo|Choisissez un lieu|Elige un lugar
+Place details|Details zum Ort|Dettagli del luogo|Détails du lieu|Detalles del lugar
+Filters and Google ratings|Filter und Google-Bewertungen|Filtri e valutazioni Google|Filtres et notes Google|Filtros y valoraciones de Google
+Matching places|Passende Orte|Luoghi corrispondenti|Lieux correspondants|Lugares encontrados
+Matching district|Passender Bezirk|Distretto corrispondente|Quartier correspondant|Distrito encontrado
+{} places found|{} Orte gefunden|{} luoghi trovati|{} lieux trouvés|{} lugares encontrados

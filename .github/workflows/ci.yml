@@ -1,0 +1,86 @@
+name: My Vienna CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: my-vienna-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Python and PostgreSQL checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: myvienna_ci
+          POSTGRES_PASSWORD: runner-only-${{ github.run_id }}
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d myvienna_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PYTHONUTF8: '1'
+      MYVIENNA_PLACES_KEY: ''
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check source and pure logic
+        run: |
+          python -m compileall -q myvienna app.py
+          python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Set up an isolated test database connection
+        env:
+          CI_DATABASE_PORT: ${{ job.services.postgres.ports[5432] }}
+          CI_BOOTSTRAP_PASSWORD: runner-only-${{ github.run_id }}
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-client
+          fi
+          echo "LOCALAPPDATA=$RUNNER_TEMP/myvienna-data" >> "$GITHUB_ENV"
+          LOCALAPPDATA="$RUNNER_TEMP/myvienna-data" python scripts/configure_ci.py
+      - name: Run HTTP and database integration tests
+        run: python scripts/run_checks.py
+
+  package:
+    name: Package verified source (no deployment)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out verified revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Produce source bundle and checksum
+        run: |
+          mkdir dist
+          git archive --format=zip --prefix=my-vienna/ --output="dist/my-vienna-${GITHUB_SHA:0:12}.zip" "$GITHUB_SHA"
+          (cd dist && sha256sum ./*.zip > SHA256SUMS)
+      - name: Store release candidate
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: my-vienna-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
