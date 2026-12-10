@@ -49,8 +49,10 @@ Add-Content -Encoding ASCII -LiteralPath (Join-Path $data 'postgresql.conf') -Va
 listen_addresses = '127.0.0.1'
 port = $Port
 "@
-& $ctl start -D $data -l (Join-Path $root 'postgres.log') -w -t 25 | Out-Null
-Assert-Cmd 'Starting PostgreSQL'
+# File-backed output prevents the background server inheriting the caller's pipe.
+$arguments=@('start','-D',('"' + $data + '"'),'-l',('"' + (Join-Path $root 'postgres.log') + '"'),'-w','-t','25')
+$started=Start-Process -FilePath $ctl -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $root 'startup.log') -RedirectStandardError (Join-Path $root 'startup-error.log')
+if (-not $started.WaitForExit(30000) -or $started.ExitCode -ne 0) { throw 'PostgreSQL startup failed. See startup-error.log in the local data folder.' }
 $env:PGPASSWORD = $admin
 try {
     @"

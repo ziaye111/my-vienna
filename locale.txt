@@ -138,3 +138,4 @@ Filters and Google ratings|Filter und Google-Bewertungen|Filtri e valutazioni Go
 Matching places|Passende Orte|Luoghi corrispondenti|Lieux correspondants|Lugares encontrados
 Matching district|Passender Bezirk|Distretto corrispondente|Quartier correspondant|Distrito encontrado
 {} places found|{} Orte gefunden|{} luoghi trovati|{} lieux trouvés|{} lugares encontrados
+Venue photos|Fotos vom Ort|Foto del luogo|Photos du lieu|Fotos del lugar

@@ -68,3 +68,11 @@ main,body>header nav,body>footer{width:min(76rem,calc(100% - 2.5rem))}
 
 .venue-quick{padding:1.25rem 1.5rem;margin:1rem 0;border-radius:1rem;background:#ebf1e8;border:1px solid #d5dfd1}
 .venue-quick strong{font:700 1.35rem Georgia,serif;color:#193e2f}
+
+.venue-gallery{margin:.85rem 0;scroll-margin-top:1rem}
+.venue-gallery h3{margin:.5rem 0}
+.gallery-tabs{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.gallery-tabs a{position:relative;display:block;border:2px solid #d5ccbd;border-radius:.5rem;overflow:hidden}
+.gallery-tabs a[aria-current=true]{border-color:#164835;box-shadow:0 0 0 2px #164835}
+.gallery-tabs img{width:5.5rem;height:3.75rem;object-fit:cover;display:block}
+.gallery-tabs span{position:absolute;bottom:.15rem;right:.2rem;border-radius:.3rem;background:#153329;color:#fff4ea;padding:0 .28rem;font-size:.8rem}

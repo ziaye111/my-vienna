@@ -49,7 +49,13 @@ try:
     mirage=hit("/places/mirage-prater")
     assert "Prater 75, 1020 Wien" in mirage and "https://mirage.wien/en/events" in mirage
     assert "Official 360" in mirage and "My Vienna does not sell these tickets" in mirage
-    assert "Mirage" in mirage.upper().title()
+    assert "not a photo of MIRAGE" in mirage
+    cafe=hit("/places/cafe-central?photo=2")
+    assert re.search(r'<img src="/venue-photo/cafe-central-exterior.jpg" alt="Café Central exterior',cafe)
+    assert 'aria-current="true" aria-label="Café Central exterior' in cafe
+    assert "Clayton Tang" in cafe
+    invalid=hit("/places/cafe-central?photo=8")
+    assert '<img src="/venue-photo/cafe-central.jpg" alt=' in invalid
     result=hit("/discover/interpret",dict(token=token,market="vienna-at",phrase="Mirage Prater"))
     assert "MIRAGE" in result and "1 places found" in result
     assert "Shortlist" in hit("/shortlist")

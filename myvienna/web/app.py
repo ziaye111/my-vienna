@@ -254,7 +254,7 @@ class Handler(BaseHTTPRequestHandler):
             elif url.path.startswith("/places/"):
                 id=url.path.removeprefix("/places/")
                 row=self.server.referrals.profile(id) if len(id)<=80 and place_profiles.SLUG.fullmatch(id) else None
-                page = (place_profiles.page(row,TOKEN,self.referral_token())+pilot_ui.panel("PLAN YOUR VISIT","Shortlist",
+                page = (place_profiles.page(row,TOKEN,self.referral_token(),q.get("photo"))+pilot_ui.panel("PLAN YOUR VISIT","Shortlist",
                     '<div class="profile-actions">'+city_guide.save_button(id,TOKEN,self.server.guide.contains(id))+
                     '<a class="button-quiet" href="'+h(trip_ui.compare_link([id]))+'">Compare places</a></div>')) if row else "<p>Place not found.</p>"
                 if row:
