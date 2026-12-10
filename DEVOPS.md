@@ -21,3 +21,29 @@ The workflow uses least-privilege GitHub permissions, pinned action commits, sho
 ## Before the first public release
 
 Set up a separate staging environment on a supported production server with HTTPS. Use managed secrets, migration checks, backup-and-restore testing, verified accounts, and an independent security review. Add a manual staging promotion step with a smoke test and a clear rollback to the previous artifact. Decide on production hosting only after the staging flow works. Never expose the local development listener to the internet.
+
+## The merge and release path
+
+```bash
+git switch main
+git pull --ff-only
+git switch -c feature/short-description
+# Make a focused change and run the local checks.
+git add path/to/changed-file
+git commit -m "Describe the user-visible change"
+git push -u origin feature/short-description
+```
+
+Open a pull request against main. The first job checks the code and runs HTTP
+tests against PostgreSQL. The second extracts the commit's ZIP into a separate
+directory and starts that copy against another clean database. The smoke test
+loads discovery, a photo, business registration, and the locked owner area.
+
+Both checks must pass before merging to main. A push to main repeats the checks
+and uploads the verified source ZIP and its checksum. There is no deployment
+credential, and the public repository does not run the website. For staging,
+use a separate PostgreSQL database and approved hosting. Keep the previous
+successful ZIP so you can switch back without rebuilding an old commit.
+
+Dependabot proposes GitHub Actions updates monthly. Review the pinned commit
+and read the test results before merging any update.
