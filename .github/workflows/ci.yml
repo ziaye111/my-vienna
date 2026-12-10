@@ -62,22 +62,54 @@ jobs:
         run: python scripts/run_checks.py
 
   package:
-    name: Package verified source (no deployment)
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    name: Bundle and staging smoke test
     needs: verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: myvienna_ci
+          POSTGRES_PASSWORD: runner-only-${{ github.run_id }}
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d myvienna_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - name: Check out verified revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
       - name: Produce source bundle and checksum
         run: |
           mkdir dist
           git archive --format=zip --prefix=my-vienna/ --output="dist/my-vienna-${GITHUB_SHA:0:12}.zip" "$GITHUB_SHA"
           (cd dist && sha256sum ./*.zip > SHA256SUMS)
+      - name: Start and test the extracted archive
+        env:
+          PYTHONUTF8: '1'
+          CI_DATABASE_PORT: ${{ job.services.postgres.ports[5432] }}
+          CI_BOOTSTRAP_PASSWORD: runner-only-${{ github.run_id }}
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-client
+          fi
+          export LOCALAPPDATA="$RUNNER_TEMP/myvienna-staging"
+          python scripts/configure_ci.py
+          dest="$RUNNER_TEMP/extracted"
+          python -m zipfile -e dist/*.zip "$dest"
+          python scripts/smoke_bundle.py "$dest/my-vienna"
       - name: Store release candidate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: my-vienna-${{ github.sha }}
