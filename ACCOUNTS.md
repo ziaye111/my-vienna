@@ -33,3 +33,16 @@ Revocation takes effect for subsequent privileged requests without waiting for t
 member to sign out. To change roles, revoke the existing grant then issue a new invitation.
 Don’t expose this process publicly. Before launch: supported production server/framework,
 verified accounts, MFA for privileged users, durable security monitoring, and independent review.
+
+## Add a business profile
+
+Create an account, save a business as a draft, then open **Edit details and
+photos**. Add the address, business phone and opening hours. Use the three
+photo slots for JPEG, PNG or WebP images you have permission to share.
+A photo can be replaced or removed while the draft is editable.
+
+The browser resizes each photo and sends pixels only; the server writes a new
+PNG without the original metadata. Draft photos can be viewed only by the
+account that owns the draft. After submission, the owner and intake reviewers
+can see the profile in the private review queue. Submission locks edits.
+Nothing is sent to Google or published in the directory.

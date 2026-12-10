@@ -19,7 +19,7 @@ from myvienna.catalog import place_profiles
 from myvienna.guide import city_guide
 from myvienna.accounts import operator_auth
 from myvienna.accounts import members
-from myvienna.accounts import staff_access
+from myvienna.accounts import staff_access, profiles
 from myvienna.discovery import recommendations
 from myvienna.web import locale_ui
 from myvienna.discovery import intent_search
@@ -140,7 +140,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
-        self.send_header("Content-Security-Policy", "default-src 'none'; img-src 'self'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+        editor=self.path.partition("?")[0]=="/account/business-profile"
+        scripts="; script-src 'self'; connect-src 'self'" if editor else ""
+        self.send_header("Content-Security-Policy", "default-src 'none'; img-src 'self'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"+scripts)
         self.end_headers()
         self.wfile.write(payload)
 
@@ -228,6 +230,24 @@ class Handler(BaseHTTPRequestHandler):
                 member=self.server.members.session(self.headers.get("Cookie"))
                 content=members.dashboard(self.server.members,member,TOKEN) if member else members.form(TOKEN,url.path=="/account/register")
                 self.respond(200,layout(content))
+            elif url.path == "/profile.js":
+                self.respond(200,(ROOT/"profile.js").read_bytes(),"text/javascript; charset=utf-8")
+            elif url.path == "/account/business-profile":
+                raw=self.headers.get("Cookie")
+                member=self.server.members.session(raw)
+                if not member:
+                    return self.redirect_to("/account/login")
+                row=self.server.profiles.get(member["id"],q.get("id",""))
+                if not row:
+                    return self.respond(404,"Business profile not found.","text/plain")
+                return self.respond(200,layout(profiles.editor(row,self.form_token("member",self.server.members.key(raw)))))
+            elif (photo:=profiles.PHOTO_RE.fullmatch(url.path)):
+                member=self.server.members.session(self.headers.get("Cookie"))
+                image=self.server.profiles.read(member["id"],*photo.groups()) if member else None
+                return self.respond(200,image,"image/png") if image else self.respond(404,"Photo not found.","text/plain")
+            elif (photo:=profiles.REVIEW_RE.fullmatch(url.path)):
+                image=self.server.profiles.read(None,*photo.groups(),review=True)
+                return self.respond(200,image,"image/png") if image else self.respond(404,"Photo not found.","text/plain")
             elif url.path == "/pilot/business-review":
                 self.respond(200,layout(members.review_page(self.server.members)))
             elif url.path == "/for-you":
@@ -313,6 +333,28 @@ class Handler(BaseHTTPRequestHandler):
         except RuntimeError:
             self.respond(503, layout("<p>The local PostgreSQL connection is unavailable. Restart this project’s database.</p>"))
 
+    def upload_business_photo(self,photo):
+        raw=self.headers.get("Cookie")
+        member=self.server.members.session(raw)
+        if not member:
+            return self.respond(401,"Sign in to edit a business profile.","text/plain")
+        token=self.headers.get("X-Form-Token","").encode()
+        expected=self.form_token("member",self.server.members.key(raw)).encode()
+        if not secrets.compare_digest(token,expected):
+            return self.respond(403,"Reload the profile first.","text/plain")
+        if self.headers.get_content_type()!="application/octet-stream" or self.headers.get("Transfer-Encoding"):
+            return self.respond(415,"Unsupported photo input.","text/plain")
+        try:
+            n=int(self.headers.get("Content-Length","0"))
+            if not 8<n<=profiles.MAX_BODY:
+                return self.respond(413,"Photo is too large or empty.","text/plain")
+            stored=self.server.profiles.upload(member["id"],*photo,self.rfile.read(n))
+            return self.respond(200 if stored else 404,"Saved" if stored else "Editable draft not found.","text/plain")
+        except (ValueError,TimeoutError):
+            return self.respond(400,"Photo data could not be read.","text/plain")
+        except RuntimeError:
+            return self.respond(503,"Photo was not saved.","text/plain")
+
     def do_POST(self):
         if not self.valid_host():
             return self.respond(403, "Local access only.", "text/plain")
@@ -325,6 +367,8 @@ class Handler(BaseHTTPRequestHandler):
         opaque_local_form = origin == "null" and fetch_site == "same-origin"
         if fetch_site in ("cross-site","same-site") or (origin and not (same_local or opaque_local_form)):
             return self.respond(403, "Use the local app to submit this form.", "text/plain")
+        if (photo:=profiles.PHOTO_RE.fullmatch(self.path)):
+            return self.upload_business_photo(photo.groups())
         if self.headers.get_content_type() != "application/x-www-form-urlencoded":
             return self.respond(415, "Unsupported input.", "text/plain")
         try:
@@ -335,7 +379,7 @@ class Handler(BaseHTTPRequestHandler):
             expected = TOKEN
             role = None
             raw = self.headers.get("Cookie")
-            if self.path in ("/staff/accept","/for-you/settings"):
+            if self.path in ("/staff/accept","/for-you/settings","/account/business-details","/account/remove-business-photo"):
                 member = self.server.members.session(raw)
                 if not member:
                     return self.respond(401,layout('<p><a href="/account/login">Sign in to accept.</a></p>'))
@@ -398,6 +442,13 @@ class Handler(BaseHTTPRequestHandler):
                     member=self.server.members.session(self.headers.get("Cookie"))
                     if not member:
                         return self.respond(401,layout(members.form(TOKEN,error="Sign in to manage business listings.")))
+                    if self.path in ("/account/business-details","/account/remove-business-photo"):
+                        id=q.get("id","")
+                        ok=(self.server.profiles.save(member["id"],id,q) if self.path=="/account/business-details"
+                            else self.server.profiles.remove(member["id"],id,q.get("slot","")))
+                        if not ok:
+                            return self.respond(404,"Editable profile or photo not found.","text/plain")
+                        return self.redirect_to("/account/business-profile?id="+id)
                     if self.path=="/account/business":
                         self.server.members.create_business(member["id"],q)
                         return self.redirect_to("/account")
@@ -508,6 +559,7 @@ def main():
         httpd.guide = city_guide.Guide(httpd.referrals)
         httpd.operator = operator_auth.Operator()
         httpd.members = members.Members(httpd.market)
+        httpd.profiles = profiles.Profiles(httpd.market)
         httpd.access = staff_access.Access(httpd.market)
         httpd.recommendations = recommendations.Recommendations(httpd.market,httpd.referrals)
         httpd.intent_counts = intent_search.Counters()

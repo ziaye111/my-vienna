@@ -76,3 +76,7 @@ main,body>header nav,body>footer{width:min(76rem,calc(100% - 2.5rem))}
 .gallery-tabs a[aria-current=true]{border-color:#164835;box-shadow:0 0 0 2px #164835}
 .gallery-tabs img{width:5.5rem;height:3.75rem;object-fit:cover;display:block}
 .gallery-tabs span{position:absolute;bottom:.15rem;right:.2rem;border-radius:.3rem;background:#153329;color:#fff4ea;padding:0 .28rem;font-size:.8rem}
+
+.draft-photo{display:block;width:min(100%,26rem);height:auto;max-height:22rem;object-fit:contain;background:#f0e9df;border-radius:.65rem;margin:.5rem 0 1rem}
+.photo-upload label{display:block;margin:.5rem 0}
+.photo-upload input[type=file]{width:100%}

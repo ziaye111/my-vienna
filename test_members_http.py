@@ -3,11 +3,12 @@ import os
 import re
 import secrets
 import subprocess
+import struct
 import sys
 import time
 from urllib.error import HTTPError,URLError
 from urllib.parse import urlencode
-from urllib.request import build_opener,HTTPCookieProcessor
+from urllib.request import build_opener,HTTPCookieProcessor,Request
 from myvienna.infra.sql import P
 from myvienna.infra.requests_store import RequestStore
 from myvienna.accounts.operator_auth import config_path,set_password
@@ -56,6 +57,28 @@ try:
         website="https://example.invalid/",about="Test photographer not for publication",tag_photography="1",tag_events="1"))
     id=re.search(r'name="id" value="([a-f0-9-]+)"',draft)[1]
     assert all(x in draft for x in (label,"Private draft","Photography","Private Events"))
+    editor="/account/business-profile?id="+id
+    assert "Business photos" in hit(a,editor)
+    hit(b,editor,status=404)
+    et=token(hit(a,editor))
+    hit(a,"/account/business-details",dict(token=et,id=id,address="QA private address",phone="01 555 555",hours="Test hours"))
+    assert "QA private address" in hit(a,editor)
+    pth="/account/business-photo/"+id+"/1"
+    def photo(client,path,body=None,form_token="",expect=200):
+        headers={"X-Form-Token":form_token,"Content-Type":"application/octet-stream"} if body else {}
+        try:
+            with client.open(Request(base+path,data=body,headers=headers),timeout=10) as r:
+                assert r.status==expect,(path,r.status)
+                return r.read()
+        except HTTPError as exc:
+            assert exc.code==expect,(path,exc.code)
+    pixels=struct.pack(">II",128,128)+secrets.token_bytes(128*128*4)
+    photo(a,pth,pixels,expect=403)
+    photo(a,pth,b"not pixels",form_token=et,expect=400)
+    photo(a,pth,pixels,form_token=et)
+    assert photo(a,pth).startswith(bytes.fromhex("89504e47"))
+    photo(b,pth,expect=404)
+    photo(anon,pth,expect=404)
     assert label not in hit(b,"/account")
     hit(b,"/account/submit-business",dict(token=t,id=id),404)
     assert label not in hit(anon,"/discover")
@@ -64,6 +87,10 @@ try:
     hit(anon,"/pilot/business-review",status=401)
     hit(op,"/operator/login",dict(token=t,password=password))
     assert label in hit(op,"/pilot/business-review")
+    assert "QA private address" in hit(op,"/pilot/business-review")
+    review=pth.replace("/account/","/pilot/")
+    assert photo(op,review).startswith(bytes.fromhex("89504e47"))
+    photo(a,pth,pixels,form_token=et,expect=404)
     hit(a,"/account/logout",dict(token=t))
     assert label not in hit(a,"/account")
     logged=hit(a,"/account/login",dict(token=t,email=emails[0].upper(),password=password))

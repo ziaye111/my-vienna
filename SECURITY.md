@@ -12,3 +12,13 @@ My Vienna is a localhost development pilot, not a public-ready deployment or a c
 Before exposing any network listener, migrate to a production server and HTTPS, use Secure cookies, configure scoped account and tenant access and per-session CSRF tokens, split migration/runtime database roles, configure secrets/backups/logging and rate limiting, review privacy/retention, and obtain an independent review using OWASP ASVS: https://owasp.org/projects/asvs.
 
 Business accounts use a separate HttpOnly SameSite cookie and separate server session from the operator. PostgreSQL queries scope private draft reads and writes to the authenticated owner. Registration/sessions on localhost are not equivalent to verified identity. See ACCOUNTS.md.
+
+### Business photo drafts
+
+Photo previews are owner-scoped. The review endpoint serves only submitted
+photos to the platform owner or intake reviewer. Uploads require a session-bound
+form token and use strict size and slot limits (at most three 640 px
+square raw-pixel inputs per business, with per-slot replacement). The app encodes
+the PNG itself without filenames, EXIF, or embedded instructions supplied by the
+visitor. This design is local-only; add rate and storage quotas and production
+media review before enabling public use.

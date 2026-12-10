@@ -34,7 +34,7 @@ def allowed(role, method, path):
     if role == "owner":
         return True
     if role == "intake":
-        return method == "GET" and path == "/pilot/business-review"
+        return method == "GET" and (path == "/pilot/business-review" or bool(re.fullmatch(r"/pilot/business-photo/[a-f0-9-]{36}/[1-3]",path)))
     if role == "bookings":
         if method == "GET":
             return path == "/staff/bookings" or bool(re.fullmatch(r"/pilot/request/[^/]+", path))

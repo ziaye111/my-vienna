@@ -191,8 +191,12 @@ class Members:
             RETURNING b.id;""",dict(id=business,owner=owner)))
 
     def review(self):
-        return self.market.rows("""SELECT b.name,b.kind,b.about,b.website,b.tags,b.submitted_at,m.city,m.country
+        return self.market.rows("""SELECT b.id,b.name,b.kind,b.about,b.website,b.tags,b.submitted_at,m.city,m.country,
+            d.address,d.phone,d.hours,
+            (SELECT COALESCE(json_agg(ph.slot ORDER BY ph.slot),'[]'::json) FROM business_profile_photos ph
+             WHERE ph.business=b.id) AS slots
             FROM business_submissions b JOIN pilot_markets m ON m.id=b.market
+            LEFT JOIN business_profile_details d ON d.business=b.id
             WHERE b.state='pending' ORDER BY b.submitted_at DESC LIMIT 100""")
 
 def form(token,signup=False,error=""):
@@ -223,6 +227,7 @@ def dashboard(db, member, token):
         cards+=f"""<article class="card"><p class="pill">{'Awaiting local review' if r['state']=='pending' else 'Private draft'}</p>
         <h3>{h(r['name'])}</h3><p>{h(KINDS[r['kind']])} · {h(r['city'])}, {h(r['country'])}</p>
         {tags_view(r['tags'])}<p>{h(r['about'])}</p><p><a href="{h(r['website'])}">Official website</a></p>"""
+        cards+=f'<p><a href="/account/business-profile?id={h(r["id"])}">{"Edit details and photos" if r["state"]=="draft" else "View submitted profile"}</a></p>'
         if r["state"]=="draft":
             cards+=f"""<form method="post" action="/account/submit-business">{token_input(token)}
              <input type="hidden" name="id" value="{h(r['id'])}"><button>Submit for local review</button></form>"""
@@ -242,9 +247,13 @@ def dashboard(db, member, token):
         <p><button>Save private draft</button></p></form>""")
 
 def review_page(db):
+    from myvienna.accounts.profiles import details_html
+    def review_photos(row):
+        return "".join(f'<img class="draft-photo" alt="Photo {slot}" src="/pilot/business-photo/{h(row["id"])}/{slot}">' for slot in row["slots"])
     cards="".join(f"""<article class="card"><h3>{h(r['name'])}</h3>
       <p>{h(KINDS[r['kind']])} · {h(r['city'])}, {h(r['country'])}</p>{tags_view(r['tags'])}
-      <p>{h(r['about'])}</p><p><a href="{h(r['website'])}">Website provided by applicant</a></p></article>""" for r in db.review())
+      <p>{h(r['about'])}</p>{details_html(r)}{review_photos(r)}
+      <p><a href="{h(r['website'])}">Website provided by applicant</a></p></article>""" for r in db.review())
     return panel("OPERATOR / PRIVATE","Business review queue",
         '<p><a href="/pilot">Back to operator tools</a>. These listings are not verified or published.</p>'
         +(f'<div class="cards">{cards}</div>' if cards else '<p>No pending listings.</p>'))

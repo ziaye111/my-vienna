@@ -27,15 +27,16 @@ class RequestStore:
 
     def query(self, sql, payload=None):
         c = self.cfg
-        variables = []
+        command_input=sql.encode()
         if payload is not None:
-            data = b64encode(json.dumps(payload).encode()).decode("ascii")
-            variables = ["-v", "payload=" + data]
+            data=b64encode(json.dumps(payload).encode())
+            # Pass values on stdin instead of exposing credentials or user data in command arguments.
+            command_input=b"\\set payload '"+data+b"'\n"+command_input
         env = dict(os.environ, PGPASSWORD=c["password"], PGCLIENTENCODING="UTF8", PGCONNECT_TIMEOUT="4")
         result = subprocess.run([c["psql"], "-X", "-w", "-qAt", "-v", "ON_ERROR_STOP=1",
                                  "-h", c["host"], "-p", str(c["port"]), "-U", c["user"],
-                                 "-d", c["dbname"], *variables],
-                                input=sql.encode(), capture_output=True, env=env, timeout=12)
+                                 "-d", c["dbname"]],
+                                input=command_input, capture_output=True, env=env, timeout=12)
         if result.returncode:
             raise RuntimeError("The local PostgreSQL operation did not succeed.")
         return result.stdout.decode("utf-8").strip()
