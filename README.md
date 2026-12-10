@@ -32,3 +32,7 @@ python scripts/run_checks.py
 The first command tests the core rules without a database. The second runs browser-style HTTP checks against the local test listeners and an available PostgreSQL instance. It adds and cleans up test accounts and requests; use it on a development database, never on a production database. With the local app running, `python test_language_http.py` checks all five visitor language options.
 
 Open a pull request for a change. GitHub Actions repeats the checks in a fresh PostgreSQL database. A passing push to `main` also produces a source ZIP and SHA-256 checksum. **It does not deploy the site.** See [DEVOPS.md](DEVOPS.md) for the workflow and release checklist.
+
+## Reviewing this project
+
+Start with the [engineering notes](docs/engineering-notes.md) for what the app does, why these design decisions were made, and which tests verify them. The [GitHub Actions runs](https://github.com/ziaye111/my-vienna/actions) show the build and test results. A public source repository is not a public deployment: this app still runs locally.
